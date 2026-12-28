@@ -1,18 +1,30 @@
+import { useState } from "react";
 import { catalogue } from "./catalogue.ts";
 import { Catalogue } from "./components/Catalogue.tsx";
 import { Entete } from "./components/Entete.tsx";
+import { Panier } from "./components/Panier.tsx";
+import { ajouterAuPanier, nombreArticles, retirerDuPanier } from "./panier.ts";
+import type { LignePanier, Produit } from "./types.ts";
 
 function App() {
+  const [panier, setPanier] = useState<LignePanier[]>([]);
+
+  function ajouter(produit: Produit): void {
+    setPanier(ajouterAuPanier(panier, produit));
+  }
+
+  function retirer(idProduit: number): void {
+    setPanier(retirerDuPanier(panier, idProduit));
+  }
+
   return (
     <>
-      <Entete nombreArticles={0} />
+      <Entete nombreArticles={nombreArticles(panier)} />
       <main className="page">
         <section>
-          <Catalogue produits={catalogue} />
+          <Catalogue produits={catalogue} onAjouter={ajouter} />
         </section>
-        <aside className="panier">
-          <h2>Mon panier</h2>
-        </aside>
+        <Panier lignes={panier} onRetirer={retirer} />
       </main>
     </>
   );
