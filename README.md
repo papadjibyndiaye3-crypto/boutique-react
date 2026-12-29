@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# Mini-boutique (React + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+La mini-boutique de l'atelier 1, refaite avec React : catalogue, recherche, filtre par catégorie et panier.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev
 
-## React Compiler
+## Comparaison avec l'atelier 1
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Combien de fois écrivais-je `afficherPanier()` ou `afficherCatalogue()` ?
 
-## Expanding the Oxlint configuration
+Dans l'atelier 1, j'écrivais ces appels **[N] fois** : après chaque ajout au panier, chaque retrait, chaque changement de recherche ou de catégorie, et au démarrage. Il suffisait d'en oublier un seul pour que l'écran ne corresponde plus aux données.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Dans l'atelier 2, je les écris **0 fois**. Je modifie seulement l'état avec `setPanier`, `setRecherche` ou `setCategorie`, et React réaffiche tout seul ce qui a changé.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+### 2. Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`types.ts`, `catalogue.ts`, `outils.ts` et `panier.ts`. Ils ne contiennent que des données et des calculs en TypeScript pur, sans `document` ni `createElement`. Seul l'affichage change : le DOM est remplacé par des composants React. La logique, elle, reste la même.
+
+### 3. Un avantage et une difficulté de React
+
+**Avantage :** je décris ce que l'écran doit montrer, et je n'ai plus à penser à le réafficher. L'écran est toujours cohérent avec les données (le total, le compteur et les produits affichés sont calculés, pas stockés).
+
+**Difficulté :** comprendre où placer l'état et comment faire remonter les actions. L'état du panier est dans `App`, et le bouton est deux niveaux plus bas, donc il faut faire passer des fonctions en props (`onAjouter`, `onRetirer`). Il faut aussi toujours donner une nouvelle valeur à l'état au lieu de modifier l'ancienne.
